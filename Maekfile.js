@@ -58,14 +58,12 @@ function custom_flags_and_rules() {
 		maek.options.CPPFlags = [
 			"-O2",
 			`-I${VULKAN_SDK}/include`,
-			`-I${GLFW_DIR}/include`,
 		];
 
 		maek.options.LINKLibs = [
 			"-O2",
 			`-L${VULKAN_SDK}/lib`,
 			`-lvulkan`,
-			`-L${GLFW_DIR}/lib`,
 			"-lX11",
 		];
 	} else if (maek.OS === "windows") {
@@ -124,13 +122,11 @@ function custom_flags_and_rules() {
 		maek.options.CPPFlags = [
 			"-O2",
 			`-I${VULKAN_SDK}/include`,
-			`-I/opt/homebrew/include`, //for brew-installed GLFW
 		];
 
 		maek.options.LINKLibs = [
 			`-L${VULKAN_SDK}/lib`,
 			`-lvulkan`,
-			`-L/opt/homebrew/lib`, //for brew-installed GLFW
 			"-framework",
 			"AppKit",
 			"-framework",
