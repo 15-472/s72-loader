@@ -1,0 +1,22 @@
+name: Build (Linux)
+on: workflow_dispatch
+
+jobs:
+  build-linux:
+    name: Build (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: Fetch Vulkan SDK
+        uses: humbletim/install-vulkan-sdk@v1.2
+        with:
+          version: 1.4.335.0
+          cache: false
+      - name: Build Code
+        shell: bash
+        run: |
+          ls
+          node Maekfile.js -q

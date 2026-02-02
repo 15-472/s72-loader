@@ -1,0 +1,22 @@
+name: Build (macOS)
+on: workflow_dispatch
+
+jobs:
+  build-macos:
+    name: Build (macOS)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: Fetch Vulkan SDK
+        uses: humbletim/install-vulkan-sdk@e7d6e7b937bde4503c7ba5c9584c9dc68f44c4b8
+        with:
+          version: 1.4.335.1
+          cache: false
+      - name: Build Code
+        shell: bash
+        run: |
+          ls
+          node Maekfile.js -q
